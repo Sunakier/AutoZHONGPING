@@ -1,0 +1,30 @@
+{
+  "name": "jiangzhuang-web-system",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "worker",
+    "shared"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:backend:single": "node ops/run-backend-single.mjs",
+    "dev:worker": "npm run dev --workspace worker",
+    "dev:all": "node ops/check-dev-port.mjs && concurrently -n backend,frontend -c cyan,green \"npm run dev:backend:single\" \"npm run dev:frontend\"",
+    "dev:all:split": "node ops/check-dev-port.mjs && concurrently -n backend,worker,frontend -c cyan,magenta,green \"npm run dev:backend\" \"npm run dev:worker\" \"npm run dev:frontend\"",
+    "build": "npm run build --workspaces",
+    "start:backend:single": "node ops/run-backend-start-single.mjs",
+    "start:all": "npm run start:backend:single",
+    "start:all:split": "concurrently -n backend,worker -c cyan,magenta \"npm run start --workspace backend\" \"npm run start --workspace worker\"",
+    "start:one": "npm run build && npm run start:all"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

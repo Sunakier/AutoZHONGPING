@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "..",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "../backend/src/db/**/*.ts", "../backend/src/modules/recognition/**/*.ts", "../backend/src/modules/settings/**/*.ts", "../backend/src/config.ts"]
+}

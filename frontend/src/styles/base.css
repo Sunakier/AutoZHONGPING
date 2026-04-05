@@ -1,0 +1,26 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-family-ui);
+  font-size: var(--text-md);
+  line-height: var(--line-base);
+  color: var(--color-text);
+  background: radial-gradient(circle at top right, #ebe4d6 0%, var(--color-bg) 45%);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+#app {
+  min-height: 100vh;
+}
